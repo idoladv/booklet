@@ -29,8 +29,8 @@ background-image:radial-gradient(circle at 1px 1px,light-dark(#ffffff66,#ffffff1
 .page.turning .face::after{animation:sweep var(--dur) ease-in-out}
 @keyframes sweep{0%,100%{opacity:0}50%{opacity:1}}
 /* controls grouped on the left: the bottom-right corner stays free for host badges */
-#bar{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:10px;padding:0 12px;direction:ltr;justify-content:flex-start}
-#info{flex:none;min-width:3.2em;text-align:center;font-size:15px;direction:rtl}
+#bar{position:absolute;left:max(12px,var(--px));right:0;bottom:0;height:64px;display:flex;align-items:center;gap:8px;direction:ltr;justify-content:flex-start}
+#info{flex:none;min-width:5.2em;text-align:center;font-size:15px;direction:rtl}
 button{font:inherit;border:0;cursor:pointer;background:var(--btn);color:var(--ink);box-shadow:0 2px 8px #0003;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 button:disabled{opacity:.35;cursor:default}
@@ -42,13 +42,8 @@ button:disabled{opacity:.35;cursor:default}
 #fs svg{width:20px;height:20px}
 @media(hover:hover){#next:not(:disabled):hover,#prev:not(:disabled):hover,#fs:hover{background:var(--acc);color:#fff}}
 /* wide screens: arrows beside the page */
-#app:not(.side) #fs{display:none}
-#app.side #bar{inset:0;height:auto;padding:0;pointer-events:none;display:block}
-#app.side #bar>*{pointer-events:auto;position:absolute}
-#app.side #next{left:calc(var(--px) - 62px);top:calc(var(--py) + var(--ph)/2 - 22px)}
-#app.side #prev{left:calc(var(--px) + var(--pw) + 18px);top:calc(var(--py) + var(--ph)/2 - 22px)}
-#app.side #fs{left:calc(var(--px) + var(--pw) + 18px);top:var(--py)}
-#app.side #info{left:calc(var(--px) - 84px);top:calc(var(--py) + var(--ph) - 30px);width:72px;font-size:13px}
+#fs{margin-left:14px}
+@media(max-width:699px){#fs{display:none!important}#bar{left:12px}}
 @media(prefers-reduced-motion:reduce){:root{--dur:.01s}}
 </style>
 </head>
@@ -57,8 +52,8 @@ button:disabled{opacity:.35;cursor:default}
   <div id="book" role="region" aria-label="ספרון"><div class="shadow"></div></div>
   <div id="bar">
     <button id="next" class="nav" aria-label="הדף הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button id="prev" class="nav" aria-label="הדף הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <span id="info" aria-live="polite"></span>
+    <button id="prev" class="nav" aria-label="הדף הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <button id="fs" aria-label="מסך מלא" title="מסך מלא" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
 </div>
@@ -76,14 +71,10 @@ const prevB = document.getElementById('prev'), nextB = document.getElementById('
 let cur = 0;
 
 function layout() {
-  const W = app.clientWidth, H = app.clientHeight, m = 8, bar = 64, side = 84;
-  const hBottom = Math.min(H - bar - m, (W - 2 * m) / A);
-  const hSide = Math.min(H - 2 * m, (W - 2 * side) / A);
-  const useSide = hSide > hBottom;
-  const ph = Math.floor(useSide ? hSide : hBottom), pw = Math.floor(ph * A);
+  const W = app.clientWidth, H = app.clientHeight, m = 8, bar = 64;
+  const ph = Math.floor(Math.min(H - bar - m, (W - 2 * m) / A)), pw = Math.floor(ph * A);
   const px = Math.round((W - pw) / 2);
-  const py = useSide ? Math.round((H - ph) / 2) : Math.max(m, Math.round((H - bar - ph) / 2));
-  app.classList.toggle('side', useSide);
+  const py = Math.max(m, Math.round((H - bar - ph) / 2));
   root.setProperty('--pw', pw + 'px'); root.setProperty('--ph', ph + 'px');
   root.setProperty('--px', px + 'px'); root.setProperty('--py', py + 'px');
 }
