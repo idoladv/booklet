@@ -36,18 +36,16 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 button:disabled{opacity:.35;cursor:default}
 .nav{width:52px;height:52px;border-radius:50%}
 .nav svg{width:26px;height:26px}
-#next{background:var(--acc);color:#fff;width:60px;height:60px}
-#next svg{width:30px;height:30px}
-#prev{width:44px;height:44px}
-#prev svg{width:22px;height:22px}
+#next,#prev{width:44px;height:44px}
+#next svg,#prev svg{width:22px;height:22px}
 #fs{width:44px;height:44px;border-radius:50%;opacity:.85}
 #fs svg{width:20px;height:20px}
-@media(hover:hover){#next:not(:disabled):hover{filter:brightness(1.08)}#prev:not(:disabled):hover,#fs:hover{background:var(--acc);color:#fff}}
+@media(hover:hover){#next:not(:disabled):hover,#prev:not(:disabled):hover,#fs:hover{background:var(--acc);color:#fff}}
 /* wide screens: arrows beside the page */
 #app:not(.side) #fs{display:none}
 #app.side #bar{inset:0;height:auto;padding:0;pointer-events:none;display:block}
 #app.side #bar>*{pointer-events:auto;position:absolute}
-#app.side #next{left:calc(var(--px) - 74px);top:calc(var(--py) + var(--ph)/2 - 30px)}
+#app.side #next{left:calc(var(--px) - 62px);top:calc(var(--py) + var(--ph)/2 - 22px)}
 #app.side #prev{left:calc(var(--px) + var(--pw) + 18px);top:calc(var(--py) + var(--ph)/2 - 22px)}
 #app.side #fs{left:calc(var(--px) + var(--pw) + 18px);top:var(--py)}
 #app.side #info{left:calc(var(--px) - 84px);top:calc(var(--py) + var(--ph) - 30px);width:72px;font-size:13px}
@@ -58,7 +56,7 @@ button:disabled{opacity:.35;cursor:default}
 <div id="app">
   <div id="book" role="region" aria-label="ספרון"><div class="shadow"></div></div>
   <div id="bar">
-    <button id="next" class="nav" aria-label="הדף הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="next" class="nav" aria-label="הדף הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button id="prev" class="nav" aria-label="הדף הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <span id="info" aria-live="polite"></span>
     <button id="fs" aria-label="מסך מלא" title="מסך מלא" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
